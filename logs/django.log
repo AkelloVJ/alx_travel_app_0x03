@@ -1,0 +1,5 @@
+INFO 2025-09-12 16:10:32,140 autoreload 38829 136617482487104 Watching for file changes with StatReloader
+ERROR 2025-09-12 16:15:47,620 services 40018 133027451381056 Error initiating payment: 400 Client Error: Bad Request for url: https://api.chapa.co/v1/transaction/initialize
+INFO 2025-09-16 11:59:56,542 tasks 100805 137395186922816 Booking confirmation email sent to guest@example.com for booking 47
+INFO 2025-09-16 11:59:56,555 tasks 100805 137395186922816 Payment confirmation email sent to guest@example.com for payment ef64ac21-13c3-4b1b-b209-a16b85508a62
+INFO 2025-09-16 11:59:56,565 tasks 100805 137395186922816 Host notification email sent to host@example.com for booking 47

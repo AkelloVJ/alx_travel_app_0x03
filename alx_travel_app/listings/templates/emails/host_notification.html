@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Booking Notification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #6f42c1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 5px 5px;
+        }
+        .booking-details {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #6f42c1;
+        }
+        .guest-details {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        .new-booking {
+            color: #6f42c1;
+            font-weight: bold;
+        }
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6f42c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎉 New Booking Received!</h1>
+        <p>You have a new booking for your property</p>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{ host_name }},</p>
+        
+        <p>Congratulations! You have received a new booking for your property. Here are the details:</p>
+        
+        <div class="booking-details">
+            <h3>Booking Information</h3>
+            <p><strong>Property:</strong> {{ listing.title }}</p>
+            <p><strong>Location:</strong> {{ listing.location }}</p>
+            <p><strong>Booking Status:</strong> <span class="new-booking">Confirmed</span></p>
+            <p><strong>Check-in Date:</strong> {{ check_in|date:"F d, Y" }}</p>
+            <p><strong>Check-out Date:</strong> {{ check_out|date:"F d, Y" }}</p>
+            <p><strong>Total Amount:</strong> <span class="amount">{{ total_price }} ETB</span></p>
+            <p><strong>Booking Date:</strong> {{ booking.created_at|date:"F d, Y \a\t g:i A" }}</p>
+        </div>
+        
+        <div class="guest-details">
+            <h3>Guest Information</h3>
+            <p><strong>Guest Name:</strong> {{ guest_name }}</p>
+            <p><strong>Guest Email:</strong> {{ booking.guest.email }}</p>
+            {% if booking.special_requests %}
+            <p><strong>Special Requests:</strong> {{ booking.special_requests }}</p>
+            {% endif %}
+        </div>
+        
+        <p>Please prepare your property for the guest's arrival and ensure everything is ready for their check-in date.</p>
+        
+        <p>If you need to contact the guest or have any questions about this booking, you can reach out through our platform or contact our support team.</p>
+        
+        <p>Thank you for being a valued host on our platform!</p>
+        
+        <p>Best regards,<br>
+        The Travel App Team</p>
+    </div>
+    
+    <div class="footer">
+        <p>This is an automated message. Please do not reply to this email.</p>
+        <p>&copy; 2024 Travel App. All rights reserved.</p>
+    </div>
+</body>
+</html>
+
+
+
+
